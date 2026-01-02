@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SK Tech Forge AI Assistant</title>
+  <style>
+    body { font-family: Arial; background: #111; color: #fff; }
+    #chat { max-width: 700px; margin: 40px auto; }
+    .msg { margin: 10px 0; }
+    .user { color: #4fc3f7; }
+    .bot { color: #a5d6a7; }
+    input { width: 80%; padding: 10px; }
+    button { padding: 10px; }
+  </style>
+</head>
+<body>
+
+<div id="chat">
+  <h2>SK Tech Forge AI Assistant</h2>
+  <div id="messages"></div>
+
+  <input id="q" placeholder="Ask about internships, domains, location..." />
+  <button onclick="send()">Send</button>
+</div>
+
+<script>
+async function send() {
+  const q = document.getElementById("q").value;
+  document.getElementById("messages").innerHTML +=
+    `<div class='msg user'>You: ${q}</div>`;
+
+  const res = await fetch("/chat", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({question: q})
+  });
+
+  const data = await res.json();
+  document.getElementById("messages").innerHTML +=
+    `<div class='msg bot'>Bot: ${data.answer}</div>`;
+
+  document.getElementById("q").value = "";
+}
+</script>
+
+</body>
+</html>
